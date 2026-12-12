@@ -1,38 +1,29 @@
 # Peer Design Review Notes
 
-Local Study Assistant | Team: Local Agent Systems | Team member: Jason Galanie
+Local Study Assistant | Local Agent Systems | Jason Galanie
 
-## Review status and evidence
+## Review scope
 
-My actual class peer-review record has not yet been supplied for this draft. I have not identified the reviewing teams, their comments, or the issues I raised while reviewing others. I cannot claim the peer-review participation criterion is complete. AI-assisted preparation and an internal design audit are not substitutes for feedback from another team.
+Colin Hill and Tyler Beck of Smart Barbell Load Cuffs reviewed my D0 high-level design. I reviewed their D0 design on November 23, 2026. I use their recorded D0 feedback below to check D2. The received review does not record a date. Whether there was an additional D2 review is unconfirmed.
 
-Review date: not yet recorded. Reviewing teams: not yet recorded. Format: present the two-minute overview in D2 section 1, spend roughly one third of the slot presenting, then discuss the design and record every team's feedback before leaving. I own all follow-up as the sole team member.
+## Received feedback and follow-up
 
-## Received feedback converted to actions
+All five items were raised by Colin Hill and Tyler Beck. I own each follow-up. The target dates below are proposed for this closeout.
 
-No received feedback is recorded yet. I will add one row per actual issue; I will not label the preparation actions below as peer feedback. Each received row must include all of these fields:
-
-| Action ID | Criterion | Issue and reviewing team | Specific action / design location | Owner | Priority | Due date | Resolution evidence |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| None | Pending actual review | Reviewing-team identity and feedback missing | Enter the actual feedback before submission, including any team that reported no issues | I | Must-fix | Before submission; calendar date not recorded | Pending class-review evidence |
-
-## Preparation actions (internal; not received peer feedback)
-
-| ID | Criterion | Issue / source | Action | Owner | Priority | Due date |
+| ID | Criterion | Issue | Action and evidence | Owner | Priority | Target |
 | --- | --- | --- | --- | --- | --- | --- |
-| PRE-01 | Completeness | Internal audit: C1-C12 need implementation and acceptance checks | Review D2 section 2 and E01-E48; explain the proposed handlers and correct any inaccurate design decisions | I | Must-fix | Before submission; calendar date not recorded |
-| PRE-02 | Clarity | No real review evidence supplied | Record every reviewing team, received issues, criterion counts and my own top two review issues; replace the pending record with actual evidence | I | Must-fix | Before submission; calendar date not recorded |
-| PRE-03 | Feasibility | Packaging, locality and hardware assumptions untested | Run clean-Windows install and offline model checks before calling the release ready; record hardware and measured results | I | Worth considering for design review; release gate | Before release validation; date to be scheduled |
-| PRE-04 | Risk | Accessibility and answer usefulness unvalidated | Review keyboard/source-return behavior with a screen-reader user and label a permission-cleared question sample | I | Worth considering for review; acceptance gate | Before evaluation; date to be scheduled |
+| PR-01 | Completeness, clarity | Setup did not show how it reaches Ollama or saves settings. | D2 C9 documents probeModels, getSetup, and saveSettings through the local adapter. Add the setup path to the architecture view when it is next revised. | Jason Galanie | Must-fix | Dec 12, 2026 for design cross-reference. Visual follow-up Jan 13, 2027. |
+| PR-02 | Completeness, risk | Editing or deleting material could leave stale search results or saved citations. | D2 2.6 and 2.8 document library revisions, reindexing, preserved cited revisions and invalidation on deletion. Verify with TC-010 and TC-011. | Jason Galanie | Must-fix | Dec 12, 2026 for design closeout. |
+| PR-03 | Clarity, risk | The queue, restart behavior and incomplete index state were unclear. | D2 F3 and 2.6 document persistent jobs, bounded worker capacity, interrupted-job errors, and the INDEX_NOT_READY path. Verify with TC-008. | Jason Galanie | Must-fix | Dec 12, 2026 for design closeout. |
+| PR-04 | Feasibility | Runtime and memory on student laptops were unmeasured. | Use TC-027 and TC-031 to record indexing and generation time and memory on low-end and typical Windows hardware before selecting minimum specs. Measurements are pending. | Jason Galanie | Worth considering | Jan 20, 2027 |
+| PR-05 | Clarity | Quote matching and invalid draft handling needed precise rules. | Cross-reference D1 algorithm B and D2 2.6 and 2.14. Require exact quoted spans, discard invalid candidates and surface NO_SUPPORTED_ITEMS if none survive. Verify with TC-003 and TC-005. | Jason Galanie | Worth considering | Dec 12, 2026 for design closeout. |
 
-## Summary of feedback
+Clarity appeared on three of the five received items, completeness and risk on two each, and feasibility on one. Feedback with two criteria counts in both. The table identifies where current design addresses the findings. It does not establish when the design decisions were made relative to the received review.
 
-The criterion with the most received feedback cannot be counted until I have the real comments. No review-driven change to D0, D1 or D2 is claimed. After consolidation I will count actual issues by completeness, feasibility, clarity and risk, list the most frequent criterion, and identify applied must-fix actions by ID. If I change D0 or D1, D2 section 5 will name the correction and its review action.
+## Feedback I gave Smart Barbell Load Cuffs
 
-## My review of other teams
+1. **Session binding.** Both rings validate a session nonce, while only the right ring reads NFC. I asked Tyler and Colin to show how the left ring gets the nonce and how the phone handles a partial bind.
+2. **Event reconciliation.** Both rings produce set events. I asked how the phone distinguishes sequences from different rings and handles mismatched reps, delayed events, or a device restarting.
 
-Top issue 1: not yet recorded. I need the reviewed team's name, what I observed, which criterion it affected, and the specific improvement I suggested.
+Sources: *D0 Peer Review: Local Study Assistant* by Colin Hill and Tyler Beck, pp. 1-2, and *D0 Peer Review: Smart Barbell Load Cuffs* by Jason Galanie, pp. 1-2.
 
-Top issue 2: not yet recorded. I need the reviewed team's name, what I observed, which criterion it affected, and the specific improvement I suggested.
-
-These are missing evidence, not fictional review comments. The consolidated PDF remains a draft until this record is completed and must-fix design changes are applied.
